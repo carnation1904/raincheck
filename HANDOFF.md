@@ -8,7 +8,7 @@ A complete, working single-page app in `index.html`: vanilla JavaScript, no fram
 **Screens (hash routes):** `#today`, `#shelf`, `#write`, `#journey`, `#flashbacks`, `#letters`. Overlays handle the book reader, flashback stories, "let it burn", letters, settings, the support/care card, night mode and the recovery key.
 
 **Main features**
-- Today: a sky that changes colour with the time of day (dawn, day, dusk, night), weather from recent moods, the mascots Puff (cloud) and Boondi (raindrop), a mood check-in, recent pages, a daily prompt, a flashback card and a year-in-pixels grid
+- Today: a sky that changes colour with the time of day (dawn, day, dusk, night), weather from recent moods, the mascots Chotu (duckling in a raincoat) and Boondi (raindrop), a mood check-in, recent pages, a daily prompt, a flashback card and a year-in-pixels grid
 - Shelf: month books on year shelves, search, bulk "Add paper pages" (photos dated by the file's date)
 - Write: lined paper, 3 handwriting fonts, 5 inks, 6 moods with intensity, photo attachments, autosaved draft, voice typing
 - Journey: weather river chart, storms survived and how long each lasted, then-vs-now mood shares, year rings, word drift
@@ -16,7 +16,7 @@ A complete, working single-page app in `index.html`: vanilla JavaScript, no fram
 - Letters: date-sealed letters and "open when…" letters (offered when someone writes a Storm or Rain page)
 - Care: risk-phrase detection (English, Hinglish, Hindi) shows Tele-MANAS 14416 / 1-800-891-4416 and 112; heavy days get a sunny page from the past or an uplifting line; breathing exercise
 - Night mode: dim brain-dump screen with timer, keep or burn, breathing exercise
-- Settings: passcode, recovery key, auto-lock, calm mode (less motion), English/Hinglish voice for Puff and prompts, backup download/restore, erase
+- Settings: passcode, recovery key, auto-lock, calm mode (less motion), English/Hinglish voice for Chotu and prompts, backup download/restore, erase
 
 ## Data and encryption
 - Storage: IndexedDB database `raincheck-journal`, object store `kv`
@@ -48,4 +48,4 @@ Voice uses the browser's Web Speech API (`SpeechRecognition`, `en-IN` or `hi-IN`
 - Ink navy `#14213d` / `#2b2f5e`; links periwinkle `#6a5cff`
 - Moods: Storm `#7c7cff`, Rain `#3fa9ff`, Fog `#a9bbd6`, Calm `#2fd6a8`, Sun `#ffc857`, Bloom `#ff7eb6`
 - Fonts: Fredoka (headings), Nunito (text), Caveat, Kalam and Patrick Hand (handwriting)
-- Mascots are inline SVG generated in JS: `puff(state, {cap, wave, hold})` and `boondi()`
+- Mascots are inline SVG generated in JS: `puff(state, {cap, wave, hold})` (draws Chotu; the function name is historical) and `boondi()`
