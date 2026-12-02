@@ -8,10 +8,12 @@ A complete, working single-page app in `index.html`: vanilla JavaScript, no fram
 **Screens (hash routes):** `#today`, `#shelf`, `#write`, `#journey`, `#flashbacks`, `#letters`. Overlays handle the book reader, flashback stories, "let it burn", letters, settings, the support/care card, night mode and the recovery key.
 
 **Main features**
-- Today: a sky that changes colour with the time of day (dawn, day, dusk, night), weather from recent moods, the mascots Chotu (duckling in a raincoat) and Boondi (raindrop), a mood check-in, recent pages, a daily prompt, a flashback card and a year-in-pixels grid
+- Today: a sky that changes colour with the time of day (dawn, day, dusk, night), weather from recent moods, the mascot Chotu (a duckling in a raincoat and pink boots), a 10-second mood check-in (mood, strength, one optional line), recent pages, a daily prompt, a flashback card and a year-in-pixels grid
 - Shelf: month books on year shelves, search, bulk "Add paper pages" (photos dated by the file's date)
 - Write: lined paper, 3 handwriting fonts, 5 inks, 6 moods with intensity, photo attachments, autosaved draft, voice typing
 - Journey: weather river chart, storms survived and how long each lasted, then-vs-now mood shares, year rings, word drift
+- Monthly recap: "your month in weather" story (days written, mood mix, brightest and heaviest day and what came after, top words), shown on Today and in Flashbacks
+- Home-screen shortcuts: `#checkin`, `#write`, `#night`
 - Flashbacks: story-style playback (on this day, storm before the calm, brightest pages, per year)
 - Letters: date-sealed letters and "open when…" letters (offered when someone writes a Storm or Rain page)
 - Care: risk-phrase detection (English, Hinglish, Hindi) shows Tele-MANAS 14416 / 1-800-891-4416 and 112; heavy days get a sunny page from the past or an uplifting line; breathing exercise
@@ -27,7 +29,7 @@ A complete, working single-page app in `index.html`: vanilla JavaScript, no fram
   - The data key is wrapped twice: with a key derived from the passcode (PBKDF2-SHA-256, 250k iterations) and with one derived from a 20-character recovery key
   - Changing the passcode only re-wraps the data key
   - `vault` record: `{enc:true, v:2, wp:{salt,iv,ct}, wr:{salt,iv,ct}, iv, ct}`; without a passcode: `{enc:false, data}`
-- Entry shape: `{id, date:'YYYY-MM-DD', created, title, text, mood, intensity, font, ink, scans:['img:<id>'], night, sample}`
+- Entry shape: `{id, date:'YYYY-MM-DD', created, title, text, mood, intensity, font, ink, scans:['img:<id>'], night, quick, sample}`
 - Backups are plain JSON with photos inlined as data URLs; restoring merges by id
 
 ## Known limits (fix before a public launch, in this order)
@@ -48,4 +50,4 @@ Voice uses the browser's Web Speech API (`SpeechRecognition`, `en-IN` or `hi-IN`
 - Ink navy `#14213d` / `#2b2f5e`; links periwinkle `#6a5cff`
 - Moods: Storm `#7c7cff`, Rain `#3fa9ff`, Fog `#a9bbd6`, Calm `#2fd6a8`, Sun `#ffc857`, Bloom `#ff7eb6`
 - Fonts: Fredoka (headings), Nunito (text), Caveat, Kalam and Patrick Hand (handwriting)
-- Mascots are inline SVG generated in JS: `puff(state, {cap, wave, hold})` (draws Chotu; the function name is historical) and `boondi()`
+- Mascots are inline SVG generated in JS: `puff(state, {cap, wave, hold})` (draws Chotu; the function name is historical)

@@ -1,6 +1,6 @@
 // Raincheck service worker: lets the app open and work offline.
 // Bump VERSION whenever you deploy changes so phones pick up the new files.
-const VERSION = 'raincheck-v2';
+const VERSION = 'raincheck-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.svg'];
 
 self.addEventListener('install', e => {
